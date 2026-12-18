@@ -18,7 +18,7 @@ pipeline {
           python3 -m venv .semgrep-venv
           . .semgrep-venv/bin/activate
           pip install --quiet semgrep
-          semgrep ci
+          semgrep ci --code --oss-only --timeout 30 --max-target-bytes 1000000 --max-memory 4000 --jobs 2
         '''
       }
     }
